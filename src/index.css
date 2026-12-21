@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --color-slate-sky: #556066;
+  --color-slate-sky-deep: #485258;
+  --color-ice-floor: #e1e9ee;
+  --color-ice-glacier: #9ebac4;
+  --color-ink-dark: #10151a;
+  --color-ink-muted: #4b5660;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100vh;
+    height: 100dvh;
+    max-height: 100dvh;
+    width: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #556066;
+    color: #ffffff;
+  }
+}
+
+/* Frosted glass spec cards over the pale studio floor */
+.spec-glass-card {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.38) 0%,
+    rgba(235, 242, 246, 0.22) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.58),
+    0 8px 24px -12px rgba(32, 44, 54, 0.14);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.spec-glass-card:hover,
+.spec-glass-card[data-active="true"] {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.58) 0%,
+    rgba(240, 246, 250, 0.4) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.92);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.82),
+    0 14px 30px -12px rgba(24, 34, 42, 0.22);
+}
+
+/* Active nav pill in header */
+.nav-pill-active {
+  background: rgba(45, 52, 58, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* Refined slate glass panel for overlays */
+.overlay-glass {
+  background: linear-gradient(
+    160deg,
+    rgba(36, 42, 48, 0.92) 0%,
+    rgba(24, 29, 34, 0.96) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  box-shadow: 0 32px 80px -20px rgba(0, 0, 0, 0.55);
+}
