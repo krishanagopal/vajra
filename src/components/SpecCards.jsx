@@ -68,10 +68,10 @@ export function SpecCards({ specs, vehicleId, accentColor, selectedSpec, onSelec
       <AnimatePresence mode="wait">
         <motion.div
           key={vehicleId}
-          initial={{ opacity: 0, y: 12 }}
+          initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -8 }}
-          transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+          exit={{ opacity: 0, y: -10 }}
+          transition={{ duration: 0.34, ease: [0.16, 1, 0.3, 1] }}
           className="grid grid-cols-2 gap-2.5 sm:gap-4 md:grid-cols-4 lg:gap-5"
         >
           {specs.map((spec, index) => {
@@ -81,12 +81,12 @@ export function SpecCards({ specs, vehicleId, accentColor, selectedSpec, onSelec
                 key={spec.id}
                 type="button"
                 data-active={isSelected}
-                initial={{ opacity: 0, y: 10 }}
+                initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{
-                  duration: 0.34,
-                  delay: index * 0.04,
-                  ease: [0.22, 1, 0.36, 1],
+                  duration: 0.65,
+                  delay: 0.08 + index * 0.07,
+                  ease: [0.16, 1, 0.3, 1],
                 }}
                 onClick={() => onSelectSpec(isSelected ? null : spec.id)}
                 aria-expanded={isSelected}

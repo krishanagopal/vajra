@@ -86,17 +86,17 @@ export function Navbar({ activeNav, onSelectNav, onOpenSell }) {
         </div>
       </div>
 
-      {/* Mobile Navigation Drawer */}
+      {/* Mobile Navigation Drawer — frosted slate glass matching site aesthetic */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
             initial={{ opacity: 0, y: -10, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -8, scale: 0.98 }}
-            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="overlay-glass absolute top-full right-5 left-5 mt-3 rounded-2xl p-4 md:hidden"
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            className="absolute top-full right-5 left-5 mt-3 rounded-3xl border border-white/25 bg-[#3A434B]/65 p-4 shadow-[0_24px_60px_-18px_rgba(16,21,26,0.45),inset_0_1px_0_rgba(255,255,255,0.22)] backdrop-blur-2xl md:hidden"
           >
-            <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
+            <nav aria-label="Mobile navigation" className="flex flex-col gap-1.5">
               {NAV_ITEMS.map((item) => {
                 const isActive = activeNav === item.id
                 return (
@@ -104,15 +104,15 @@ export function Navbar({ activeNav, onSelectNav, onOpenSell }) {
                     key={item.id}
                     type="button"
                     onClick={() => handleNavClick(item.id)}
-                    className={`flex cursor-pointer items-center gap-2 rounded-xl px-4 py-2.5 text-left text-sm transition ${
+                    className={`flex cursor-pointer items-center gap-2.5 rounded-full px-4 py-2.5 text-left text-[13.5px] tracking-[0.01em] transition-all duration-200 ${
                       isActive
-                        ? 'bg-white/14 font-medium text-white'
-                        : 'text-white/80 hover:bg-white/8 hover:text-white'
+                        ? 'border border-white/20 bg-white/16 font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]'
+                        : 'border border-transparent text-white/80 hover:bg-white/10 hover:text-white'
                     }`}
                   >
                     <span
-                      className={`h-1.5 w-1.5 rounded-full ${
-                        isActive ? 'bg-white' : 'bg-white/25'
+                      className={`h-1.5 w-1.5 rounded-full transition-colors ${
+                        isActive ? 'bg-white' : 'bg-white/35'
                       }`}
                       aria-hidden="true"
                     />
@@ -127,7 +127,7 @@ export function Navbar({ activeNav, onSelectNav, onOpenSell }) {
                 setMobileOpen(false)
                 onOpenSell()
               }}
-              className="mt-3 w-full cursor-pointer rounded-full bg-white px-5 py-2.5 text-center text-sm font-semibold text-[#171C20] transition hover:bg-[#EEF2F5] sm:hidden"
+              className="mt-3.5 w-full cursor-pointer rounded-full bg-white px-5 py-2.5 text-center text-[13px] font-semibold tracking-[0.005em] text-[#171C20] shadow-[0_8px_22px_-8px_rgba(0,0,0,0.28)] transition hover:bg-[#F3F6F8] sm:hidden"
             >
               {SHARED_UI.headerCta}
             </button>

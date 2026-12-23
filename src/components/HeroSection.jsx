@@ -5,7 +5,8 @@ import { Navbar } from './Navbar'
 import { SpecCards } from './SpecCards'
 import { VEHICLES, SHARED_UI } from '../data/vehicleData'
 
-const AUTO_ADVANCE_MS = 4000
+const AUTO_ADVANCE_MS = 5500
+const SMOOTH_EASE = [0.16, 1, 0.3, 1]
 
 export function HeroSection({
   activeIndex,
@@ -54,10 +55,81 @@ export function HeroSection({
     }
   }
 
-  const textVariants = {
-    enter: (dir) => ({ opacity: 0, x: dir >= 0 ? 22 : -22 }),
-    center: { opacity: 1, x: 0 },
-    exit: (dir) => ({ opacity: 0, x: dir >= 0 ? -18 : 18 }),
+  const carSlideVariants = {
+    enter: (dir) => ({
+      opacity: 0,
+      x: dir >= 0 ? '8%' : '-8%',
+      scale: 1.04,
+    }),
+    center: {
+      opacity: 1,
+      x: '0%',
+      scale: 1,
+      transition: { duration: 1.15, ease: SMOOTH_EASE },
+    },
+    exit: (dir) => ({
+      opacity: 0,
+      x: dir >= 0 ? '-6%' : '6%',
+      scale: 1.02,
+      transition: { duration: 1.0, ease: SMOOTH_EASE },
+    }),
+  }
+
+  const mobileCarVariants = {
+    enter: (dir) => ({
+      opacity: 0,
+      x: dir >= 0 ? '10%' : '-10%',
+      scale: 1.02,
+    }),
+    center: {
+      opacity: 1,
+      x: '0%',
+      scale: 1,
+      transition: { duration: 0.95, ease: SMOOTH_EASE },
+    },
+    exit: (dir) => ({
+      opacity: 0,
+      x: dir >= 0 ? '-10%' : '10%',
+      scale: 0.99,
+      transition: { duration: 0.45, ease: SMOOTH_EASE },
+    }),
+  }
+
+  const leftTextContainerVariants = {
+    enter: { opacity: 1 },
+    center: {
+      opacity: 1,
+      transition: { staggerChildren: 0.08, delayChildren: 0.05 },
+    },
+    exit: {
+      opacity: 0,
+      x: -36,
+      transition: { duration: 0.32, ease: [0.4, 0, 1, 1] },
+    },
+  }
+
+  const leftTextLineVariants = {
+    enter: { opacity: 0, x: -56 },
+    center: {
+      opacity: 1,
+      x: 0,
+      transition: { duration: 0.85, ease: SMOOTH_EASE },
+    },
+    exit: { opacity: 0, x: -24, transition: { duration: 0.25 } },
+  }
+
+  const rightTextVariants = {
+    enter: { opacity: 0, x: 56 },
+    center: {
+      opacity: 1,
+      x: 0,
+      transition: { duration: 0.9, delay: 0.1, ease: SMOOTH_EASE },
+    },
+    exit: {
+      opacity: 0,
+      x: 36,
+      transition: { duration: 0.32, ease: [0.4, 0, 1, 1] },
+    },
   }
 
   return (
@@ -68,20 +140,21 @@ export function HeroSection({
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
       style={{ background: vehicle.gradientBg }}
-      className="relative flex h-dvh w-full flex-col justify-between overflow-hidden transition-[background] duration-700"
+      className="relative flex min-h-dvh w-full flex-col justify-between overflow-x-hidden transition-[background] duration-[1100ms] ease-out md:h-dvh md:overflow-hidden"
     >
       {/* Full-bleed cross-fading studio scenes (tablet/desktop) */}
-      <div className="pointer-events-none absolute inset-0 z-0 hidden select-none md:block">
-        <AnimatePresence mode="sync" initial={false}>
+      <div className="pointer-events-none absolute inset-0 z-0 hidden select-none overflow-hidden md:block">
+        <AnimatePresence mode="sync" initial={false} custom={direction}>
           <motion.img
             key={vehicle.id}
             src={vehicle.heroImage}
             alt={`${vehicle.name} studio side profile`}
-            initial={{ opacity: 0, scale: 1.03, x: direction >= 0 ? 20 : -20 }}
-            animate={{ opacity: 1, scale: 1, x: 0 }}
-            exit={{ opacity: 0, scale: 0.99 }}
-            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute inset-0 h-full w-full object-cover object-[50%_74%]"
+            custom={direction}
+            variants={carSlideVariants}
+            initial="enter"
+            animate="center"
+            exit="exit"
+            className="absolute inset-0 h-full w-full object-cover object-[50%_74%] will-change-transform"
             draggable="false"
           />
         </AnimatePresence>
@@ -127,44 +200,47 @@ export function HeroSection({
       <div className="relative z-10 mx-auto flex min-h-0 w-full flex-1 flex-col justify-between px-5 pt-14 pb-4 sm:px-8 sm:pt-16 sm:pb-5 lg:px-10 lg:pt-[70px] lg:pb-6">
         {/* Top Split Hero Copy kept cleanly within the upper sky zone */}
         <div className="flex shrink-0 flex-col gap-4 md:flex-row md:items-start md:justify-between md:gap-8">
-          {/* Left: Height-aware 3-line Headline + Subtitle (never dips into the car roof/wing) */}
+          {/* Left: Height-aware 3-line Headline + Subtitle (slides smoothly from left) */}
           <div className="max-w-[780px]">
-            <AnimatePresence mode="wait" custom={direction}>
+            <AnimatePresence mode="wait">
               <motion.div
                 key={vehicle.id}
-                custom={direction}
-                variants={textVariants}
+                variants={leftTextContainerVariants}
                 initial="enter"
                 animate="center"
                 exit="exit"
-                transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
               >
                 <h1 className="font-display text-[clamp(2rem,min(4.1vw,6.2vh),4.1rem)] font-bold leading-[1.02] tracking-[-0.03em] text-white uppercase drop-shadow-[0_2px_16px_rgba(18,22,26,0.2)]">
                   {vehicle.headlineLines.map((line) => (
-                    <span key={line} className="block whitespace-nowrap">
+                    <motion.span
+                      key={line}
+                      variants={leftTextLineVariants}
+                      className="block whitespace-nowrap will-change-transform"
+                    >
                       {line}
-                    </span>
+                    </motion.span>
                   ))}
                 </h1>
-                <p className="mt-3 font-display text-[clamp(0.95rem,min(1.5vw,2.3vh),1.35rem)] font-medium tracking-[0.04em] text-white/95 uppercase sm:mt-3.5">
+                <motion.p
+                  variants={leftTextLineVariants}
+                  className="mt-3 font-display text-[clamp(0.95rem,min(1.5vw,2.3vh),1.35rem)] font-medium tracking-[0.04em] text-white/95 uppercase will-change-transform sm:mt-3.5"
+                >
                   {vehicle.subtitle}
-                </p>
+                </motion.p>
               </motion.div>
             </AnimatePresence>
           </div>
 
-          {/* Right: Editorial Description + Underlined Action Link */}
+          {/* Right: Editorial Description (slides smoothly from right) + Underlined Action Link */}
           <div className="flex flex-col items-start md:items-end md:pt-0.5">
-            <AnimatePresence mode="wait" custom={direction}>
+            <AnimatePresence mode="wait">
               <motion.p
                 key={vehicle.id}
-                custom={direction}
-                variants={textVariants}
+                variants={rightTextVariants}
                 initial="enter"
                 animate="center"
                 exit="exit"
-                transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
-                className="max-w-[300px] text-left text-[clamp(0.78rem,min(1.05vw,1.8vh),0.9rem)] leading-[1.5] font-light text-white/90 sm:max-w-[320px] md:text-right"
+                className="max-w-[300px] text-left text-[clamp(0.78rem,min(1.05vw,1.8vh),0.9rem)] leading-[1.5] font-light text-white/90 will-change-transform sm:max-w-[320px] md:text-right"
               >
                 {vehicle.description}
               </motion.p>
@@ -184,18 +260,19 @@ export function HeroSection({
           </div>
         </div>
 
-        {/* Mobile-only centered car band sized responsively to fit inside 100dvh with zero clipping or scroll */}
-        <div className="relative -mx-5 flex min-h-0 flex-1 items-center justify-center overflow-hidden sm:-mx-8 md:hidden">
-          <AnimatePresence mode="wait" initial={false}>
+        {/* Mobile-only centered car band with comfortable height for small-screen scrolling */}
+        <div className="relative -mx-5 my-4 flex min-h-[240px] flex-1 items-center justify-center overflow-hidden sm:-mx-8 sm:min-h-[300px] md:hidden">
+          <AnimatePresence mode="wait" initial={false} custom={direction}>
             <motion.img
               key={vehicle.id}
               src={vehicle.heroImage}
               alt={`${vehicle.name} studio side profile`}
-              initial={{ opacity: 0, x: direction >= 0 ? 28 : -28 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: direction >= 0 ? -24 : 24 }}
-              transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
-              className="max-h-full w-full scale-[1.05] object-contain"
+              custom={direction}
+              variants={mobileCarVariants}
+              initial="enter"
+              animate="center"
+              exit="exit"
+              className="max-h-full w-full scale-[1.05] object-contain will-change-transform"
               draggable="false"
             />
           </AnimatePresence>
